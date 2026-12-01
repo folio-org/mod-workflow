@@ -19,7 +19,7 @@ import org.folio.rest.workflow.exception.EventPublishException;
 import org.folio.rest.workflow.kafka.EventProducer;
 import org.folio.rest.workflow.model.repo.TriggerRepo;
 import org.folio.spring.messaging.model.Event;
-import org.folio.spring.tenant.annotation.TenantHeader;
+import org.folio.spring.tenant.storage.ThreadLocalStorage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -40,7 +40,8 @@ import tools.jackson.databind.node.ObjectNode;
 @RequestMapping("/events")
 public class EventController {
 
-  private static final Logger logger = LoggerFactory.getLogger(EventController.class);
+  private static final Logger LOG = LoggerFactory.getLogger(EventController.class);
+
   private static final Pattern TENANT_PATTERN = Pattern.compile("^[a-z0-9_-]+$");
 
   @Value("${tenant.headerName:X-Okapi-Tenant}")
@@ -49,15 +50,24 @@ public class EventController {
   @Value("${event.uploads.path}")
   private String eventUploadsDirectory;
 
-  private EventProducer eventProducer;
+  private final EventProducer eventProducer;
 
-  private TriggerRepo triggerRepo;
+  private final TriggerRepo triggerRepo;
 
-  private PathMatcher pathMatcher;
+  private final PathMatcher pathMatcher;
 
-  private JsonMapper mapper;
+  private final JsonMapper mapper;
 
+  /**
+   * Initializer.
+   *
+   * @param eventProducer The event producer.
+   * @param triggerRepo   The trigger repository.
+   * @param pathMatcher   The path matcher.
+   * @param mapper        The JSON mapper.
+   */
   public EventController(EventProducer eventProducer, TriggerRepo triggerRepo, PathMatcher pathMatcher, JsonMapper mapper) {
+
     this.eventProducer = eventProducer;
     this.triggerRepo = triggerRepo;
     this.pathMatcher = pathMatcher;
@@ -69,6 +79,7 @@ public class EventController {
     @RequestBody(required = false) JsonNode body,
     HttpServletRequest request
   ) throws EventPublishException {
+
     return processRequest(request, body);
   }
 
@@ -76,9 +87,10 @@ public class EventController {
   public JsonNode postHandleEventsWithFile(
     @RequestParam("file") MultipartFile multipartFile,
     @RequestParam("path") String directoryPath,
-    @TenantHeader String tenant,
     HttpServletRequest request
   ) throws EventPublishException, IOException {
+
+    final String tenant = ThreadLocalStorage.getTenant();
 
     if (!TENANT_PATTERN.matcher(tenant).matches()) {
       throw new FileSystemException("Invalid tenant directory name");
@@ -121,7 +133,8 @@ public class EventController {
     HttpServletRequest request,
     JsonNode body
   ) throws EventPublishException {
-    String tenant = request.getHeader(tenantHeaderName);
+
+    final String tenant = ThreadLocalStorage.getTenant();
 
     String requestPath = (String) request.getAttribute(HandlerMapping.PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE);
     HttpMethod method = HttpMethod.valueOf(request.getMethod());
@@ -130,10 +143,10 @@ public class EventController {
       .stream()
       .collect(Collectors.toMap(h -> h, request::getHeader));
 
-    logger.debug("Tenant: {}", tenant);
-    logger.debug("Request path: {}", requestPath);
-    logger.debug("Request method: {}", method);
-    logger.debug("Request headers: {}", headers);
+    LOG.debug("Tenant: {}", tenant);
+    LOG.debug("Request path: {}", requestPath);
+    LOG.debug("Request method: {}", method);
+    LOG.debug("Request headers: {}", headers);
 
     Optional<TriggerDto> trigger = checkTrigger(method, requestPath);
     if (trigger.isPresent()) {
@@ -161,7 +174,7 @@ public class EventController {
   }
 
   private void processEvent(TriggerDto trigger, Event event) throws EventPublishException {
-    logger.debug("Publishing event: {}: {}", trigger.getName(), trigger.getDescription());
+    LOG.debug("Publishing event: {}: {}", trigger.getName(), trigger.getDescription());
 
     try {
       eventProducer.send(event);

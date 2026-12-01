@@ -17,7 +17,7 @@ import org.folio.rest.workflow.model.repo.WorkflowRepo;
 import org.folio.rest.workflow.service.WorkflowCqlService;
 import org.folio.rest.workflow.service.WorkflowEngineService;
 import org.folio.rest.workflow.service.WorkflowImportService;
-import org.folio.spring.tenant.annotation.TenantHeader;
+import org.folio.spring.tenant.storage.ThreadLocalStorage;
 import org.folio.spring.web.annotation.TokenHeader;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -43,15 +43,24 @@ public class WorkflowController {
   private static final Pattern REGX_NOT_GRAPH_DASH = Pattern.compile("[^\\w-]+", Pattern.UNICODE_CHARACTER_CLASS);
   private static final Pattern REGX_EOL = Pattern.compile("[\r\n]");
 
-  private WorkflowEngineService workflowEngineService;
+  private final WorkflowEngineService workflowEngineService;
 
-  private WorkflowCqlService workflowCqlService;
+  private final WorkflowCqlService workflowCqlService;
 
-  private WorkflowImportService workflowImportService;
+  private final WorkflowImportService workflowImportService;
 
-  private WorkflowRepo workflowRepo;
+  private final WorkflowRepo workflowRepo;
 
+  /**
+   * Initializer.
+   *
+   * @param workflowEngineService
+   * @param workflowCqlService
+   * @param workflowImportService
+   * @param workflowRepo
+   */
   public WorkflowController(WorkflowEngineService workflowEngineService, WorkflowCqlService workflowCqlService, WorkflowImportService workflowImportService, WorkflowRepo workflowRepo) {
+
     this.workflowEngineService = workflowEngineService;
     this.workflowCqlService = workflowCqlService;
     this.workflowImportService = workflowImportService;
@@ -61,14 +70,13 @@ public class WorkflowController {
   @PostMapping(value = "/import", produces = { MediaType.APPLICATION_JSON_VALUE }, consumes = { MediaType.MULTIPART_FORM_DATA_VALUE })
   public ResponseEntity<Object> importWorkflow(
       @RequestPart(name = "file") MultipartFile fwz,
-      @TenantHeader String tenant,
       @TokenHeader String token
     ) throws URISyntaxException, IOException, WorkflowImportException {
 
     LOG.debug("Importing FWZ");
 
-    Workflow workflow = workflowImportService.importFile(fwz.getResource());
-    URI location = new URI(String.format("/workflows/%s", workflow.getId()));
+    final Workflow workflow = workflowImportService.importFile(fwz.getResource());
+    final URI location = new URI(String.format("/workflows/%s", workflow.getId()));
 
     return ResponseEntity.created(location).body(workflow);
   }
@@ -77,17 +85,16 @@ public class WorkflowController {
   public JsonNode searchWorkflows(
     @RequestParam String query,
     @RequestParam(defaultValue="0") Long offset,
-    @RequestParam(defaultValue="20") Integer limit,
-    @TenantHeader String tenant
+    @RequestParam(defaultValue="20") Integer limit
   ) {
     LOG.debug(String.format("Performing CQL search: %s, %s, %s", sanitize(query), offset, limit));
+
     return workflowCqlService.findByCql(query, offset, limit);
   }
 
   @GetMapping(value = "/{id}", produces = { MediaType.APPLICATION_JSON_VALUE })
   public Workflow getWorkflow(
     @PathVariable String id,
-    @TenantHeader String tenant,
     @TokenHeader String token
   ) {
     return workflowRepo.getReferenceById(id);
@@ -96,12 +103,13 @@ public class WorkflowController {
   @PutMapping(value = "/{id}/activate", produces = { MediaType.APPLICATION_JSON_VALUE })
   public Workflow activateWorkflow(
     @PathVariable String id,
-    @TenantHeader String tenant,
     @TokenHeader String token
   ) throws WorkflowEngineServiceException, WorkflowNotFoundException {
     LOG.info(String.format("Activating: %s", sanitize(id)));
 
     workflowEngineService.exists(id);
+
+    final String tenant = ThreadLocalStorage.getTenant();
 
     return workflowEngineService.activate(id, tenant, token);
   }
@@ -109,10 +117,11 @@ public class WorkflowController {
   @PutMapping(value = "/{id}/deactivate", produces = { MediaType.APPLICATION_JSON_VALUE })
   public Workflow deactivateWorkflow(
     @PathVariable String id,
-    @TenantHeader String tenant,
     @TokenHeader String token
   ) throws WorkflowEngineServiceException, WorkflowNotFoundException {
     LOG.info(String.format("Deactivating: %s", sanitize(id)));
+
+    final String tenant = ThreadLocalStorage.getTenant();
 
     workflowEngineService.exists(id);
 
@@ -122,10 +131,11 @@ public class WorkflowController {
   @DeleteMapping(value = "/{id}/delete")
   public ResponseEntity<Object> deleteWorkflow(
     @PathVariable String id,
-    @TenantHeader String tenant,
     @TokenHeader String token
   ) throws WorkflowEngineServiceException, WorkflowNotFoundException, WorkflowDeploymentNotActivated {
     LOG.info(String.format("Deleting: %s", sanitize(id)));
+
+    final String tenant = ThreadLocalStorage.getTenant();
 
     workflowEngineService.exists(id);
 
@@ -138,10 +148,11 @@ public class WorkflowController {
   @GetMapping(value = "/{id}/history", produces = { MediaType.APPLICATION_JSON_VALUE })
   public JsonNode workflowHistory(
     @PathVariable String id,
-    @TenantHeader String tenant,
     @TokenHeader String token
   ) throws WorkflowDeploymentNotFound, WorkflowEngineServiceException, WorkflowDeploymentNotActivated, WorkflowNotFoundException {
     LOG.debug(String.format("Retrieving History: %s", sanitize(id)));
+
+    final String tenant = ThreadLocalStorage.getTenant();
 
     return workflowEngineService.history(id, tenant, token);
   }
@@ -149,11 +160,13 @@ public class WorkflowController {
   @PostMapping(value = "/{id}/start", produces = { MediaType.APPLICATION_JSON_VALUE })
   public JsonNode startWorkflow(
     @PathVariable String id,
-    @TenantHeader String tenant,
     @TokenHeader String token,
     @RequestBody JsonNode context
   ) throws WorkflowDeploymentNotFound, WorkflowEngineServiceException, WorkflowNotFoundException, WorkflowDeploymentNotActivated {
     LOG.info(String.format("Starting: %s with context %s", sanitize(id), sanitize(context)));
+
+    final String tenant = ThreadLocalStorage.getTenant();
+
     return workflowEngineService.start(id, tenant, token, context);
   }
 
