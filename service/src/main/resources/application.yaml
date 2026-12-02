@@ -131,7 +131,11 @@ tenant:
   domain-packages:
     - org.folio.rest.workflow.components
     - org.folio.rest.workflow.model
+
   schema-scripts:
+
+  # These paths are "startsWith" pattern matching paths.
+  tenantless-paths:
 
 okapi:
   url: ${OKAPI_URL:http://localhost:9130}
