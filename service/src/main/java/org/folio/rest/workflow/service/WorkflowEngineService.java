@@ -42,7 +42,7 @@ public class WorkflowEngineService {
   private static final String PROCESS_DEFINITION_GET_URL_TEMPLATE = "%s%s/process-definition?deploymentId={arg1}&versionTag={arg2}&maxResults=1";
 
   private static final String HISTORY_PROCESS_INSTANCE_URL_TEMPLATE = "%s%s/history/process-instance?processDefinitionId={arg1}&sortBy=startTime&sortOrder=asc";
-  private static final String HISTORY_INCIDENT_URL_TEMPLATE = "%s%s/history/incident?processInstanceId={arg1}&sortBy=createTime&sortOrder=asc";
+  private static final String HISTORY_INCIDENT_URL_TEMPLATE = "%s%s/history/incident?processInstanceId={arg1}&sortBy=incidentTimestamp&sortOrder=asc";
 
   @Value("${tenant.headerName:X-Okapi-Tenant}")
   private String tenantHeaderName;
@@ -53,8 +53,11 @@ public class WorkflowEngineService {
   @Value("${okapi.url}")
   private String okapiUrl;
 
-  @Value("${okapi.camunda.base-path:/}")
+  @Value("${okapi.camunda.base-path:/camunda}")
   private String basePath;
+
+  @Value("${okapi.camunda.rest-path:/camunda}")
+  private String restPath;
 
   private final DeleteService deleteService;
 
@@ -146,7 +149,7 @@ public class WorkflowEngineService {
 
     HttpEntity<JsonNode> contextHttpEntity = new HttpEntity<>(context, headers(tenant, token));
 
-    String url = String.format(PROCESS_DEFINITION_START_URL_TEMPLATE, okapiUrl, basePath);
+    String url = String.format(PROCESS_DEFINITION_START_URL_TEMPLATE, okapiUrl, restPath);
     Map<String, Object> params = Map.of("arg1", definitionId);
 
     try {
@@ -295,7 +298,7 @@ public class WorkflowEngineService {
     }
 
     final HttpEntity<Void> httpEntity = new HttpEntity<>(headers(tenant, token));
-    final String url = String.format(PROCESS_DEFINITION_GET_URL_TEMPLATE, okapiUrl, basePath);
+    final String url = String.format(PROCESS_DEFINITION_GET_URL_TEMPLATE, okapiUrl, restPath);
     final Map<String, Object> params = Map.of("arg1", deploymentId, "arg2", version);
 
     try {
@@ -310,7 +313,7 @@ public class WorkflowEngineService {
 
     HttpEntity<Void> httpEntity = new HttpEntity<>(headers(tenant, token));
 
-    String url = String.format(HISTORY_PROCESS_INSTANCE_URL_TEMPLATE, okapiUrl, basePath);
+    String url = String.format(HISTORY_PROCESS_INSTANCE_URL_TEMPLATE, okapiUrl, restPath);
     Map<String, Object> params = Map.of("arg1", processDefinitionId);
 
     try {
@@ -334,7 +337,7 @@ public class WorkflowEngineService {
 
     HttpEntity<Void> httpEntity = new HttpEntity<>(headers(tenant, token));
 
-    String url = String.format(HISTORY_INCIDENT_URL_TEMPLATE, okapiUrl, basePath);
+    String url = String.format(HISTORY_INCIDENT_URL_TEMPLATE, okapiUrl, restPath);
     Map<String, Object> params = Map.of("arg1", processInstanceId);
 
     try {
@@ -372,7 +375,7 @@ public class WorkflowEngineService {
       throws WorkflowEngineServiceException {
 
     HttpEntity<WorkflowDto> entity = new HttpEntity<>(workflow, headers(tenant, token));
-    String url = String.format(requestPath, okapiUrl, basePath);
+    String url = String.format(requestPath, okapiUrl, restPath);
 
     LOG.debug(String.format("Send Okapi workflow engine request %s %s", HttpMethod.POST, url));
 
