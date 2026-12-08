@@ -10,19 +10,19 @@ import org.springframework.stereotype.Service;
 @Service
 public class EventProducer {
 
-  private static final Logger logger = LoggerFactory.getLogger(EventProducer.class);
+  private static final Logger LOG = LoggerFactory.getLogger(EventProducer.class);
 
   @Value("${application.kafka.producer.events.topic}")
   private String topic;
 
-  private KafkaTemplate<String, Event> eventTemplate;
+  private final KafkaTemplate<String, Event> eventTemplate;
 
   public EventProducer(KafkaTemplate<String, Event> eventTemplate) {
     this.eventTemplate = eventTemplate;
   }
 
   public void send(Event event) {
-    logger.debug("Send []: {}, {}", event.getMethod(), event.getPath());
+    LOG.debug("Send []: {}, {}", event.getMethod(), event.getPath());
     this.eventTemplate.send(topic, event);
   }
 

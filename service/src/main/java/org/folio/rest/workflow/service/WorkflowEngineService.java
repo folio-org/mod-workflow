@@ -59,13 +59,13 @@ public class WorkflowEngineService {
   @Value("${okapi.camunda.rest-path:/camunda}")
   private String restPath;
 
-  private DeleteService deleteService;
+  private final DeleteService deleteService;
 
-  private WorkflowRepo workflowRepo;
+  private final WorkflowRepo workflowRepo;
 
-  private JsonMapper mapper;
+  private final JsonMapper mapper;
 
-  private RestTemplate restTemplate;
+  private final RestTemplate restTemplate;
 
   public WorkflowEngineService(DeleteService deleteService, WorkflowRepo workflowRepo, JsonMapper mapper, RestTemplateBuilder restTemplateBuilder) {
     this.deleteService = deleteService;
@@ -149,7 +149,7 @@ public class WorkflowEngineService {
 
     HttpEntity<JsonNode> contextHttpEntity = new HttpEntity<>(context, headers(tenant, token));
 
-    String url = String.format(PROCESS_DEFINITION_START_URL_TEMPLATE, okapiUrl, restPath);
+    String url = String.format(PROCESS_DEFINITION_START_URL_TEMPLATE, okapiUrl, basePath);
     Map<String, Object> params = Map.of("arg1", definitionId);
 
     try {
@@ -298,7 +298,7 @@ public class WorkflowEngineService {
     }
 
     final HttpEntity<Void> httpEntity = new HttpEntity<>(headers(tenant, token));
-    final String url = String.format(PROCESS_DEFINITION_GET_URL_TEMPLATE, okapiUrl, restPath);
+    final String url = String.format(PROCESS_DEFINITION_GET_URL_TEMPLATE, okapiUrl, basePath);
     final Map<String, Object> params = Map.of("arg1", deploymentId, "arg2", version);
 
     try {
@@ -313,7 +313,7 @@ public class WorkflowEngineService {
 
     HttpEntity<Void> httpEntity = new HttpEntity<>(headers(tenant, token));
 
-    String url = String.format(HISTORY_PROCESS_INSTANCE_URL_TEMPLATE, okapiUrl, restPath);
+    String url = String.format(HISTORY_PROCESS_INSTANCE_URL_TEMPLATE, okapiUrl, basePath);
     Map<String, Object> params = Map.of("arg1", processDefinitionId);
 
     try {
@@ -337,7 +337,7 @@ public class WorkflowEngineService {
 
     HttpEntity<Void> httpEntity = new HttpEntity<>(headers(tenant, token));
 
-    String url = String.format(HISTORY_INCIDENT_URL_TEMPLATE, okapiUrl, restPath);
+    String url = String.format(HISTORY_INCIDENT_URL_TEMPLATE, okapiUrl, basePath);
     Map<String, Object> params = Map.of("arg1", processInstanceId);
 
     try {
