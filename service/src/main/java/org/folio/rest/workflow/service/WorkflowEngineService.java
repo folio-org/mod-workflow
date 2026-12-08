@@ -56,9 +56,6 @@ public class WorkflowEngineService {
   @Value("${okapi.camunda.base-path:/}")
   private String basePath;
 
-  @Value("${okapi.camunda.rest-path:/camunda}")
-  private String restPath;
-
   private final DeleteService deleteService;
 
   private final WorkflowRepo workflowRepo;
