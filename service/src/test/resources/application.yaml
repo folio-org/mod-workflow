@@ -57,11 +57,15 @@ spring:
       idleTimeout: 600000
       maxLifetime: 1800000
       maximumPoolSize: ${DB_MAXPOOLSIZE:16}
+
     driverClassName: org.h2.Driver
+
+    password: ${DB_PASSWORD:folio_admin}
+
+    # Note: "-P openapi" does not use this file, instead look into the pom.xml.
     url: jdbc:h2:mem:AZ;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL;DATABASE_TO_LOWER=true;DEFAULT_NULL_ORDERING=HIGH
 
     username: ${DB_USERNAME:folio_admin}
-    password: ${DB_PASSWORD:folio_admin}
 
   flyway:
     enabled: false
