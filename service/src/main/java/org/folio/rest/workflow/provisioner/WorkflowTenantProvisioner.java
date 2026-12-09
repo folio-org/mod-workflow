@@ -15,20 +15,17 @@ import org.folio.spring.tenant.interfaces.TenantProvisioner;
 import org.folio.spring.tenant.service.SchemaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.ApplicationContext;
+import org.springframework.stereotype.Service;
 
 /**
  * Provide workflow-specific tenant provisioning.
  */
+@Service
 public class WorkflowTenantProvisioner implements TenantProvisioner {
 
   private static final Logger LOG = LoggerFactory.getLogger(WorkflowTenantProvisioner.class);
 
   private static final String QUERY_SELECT_SCHEMAS = "SELECT schema_name FROM information_schema.schemata WHERE schema_name ILIKE '%%%s'";
-
-  private final ApplicationContext applicationContext;
-
-  private final DataSource dataSource;
 
   private final JpaPropertiesHibernateConfig jpaPropertiesHibernateConfig;
 
@@ -36,19 +33,23 @@ public class WorkflowTenantProvisioner implements TenantProvisioner {
 
   private final TenantConfig tenantConfig;
 
-  WorkflowTenantProvisioner(ApplicationContext applicationContext) {
+  /**
+   * Initializer.
+   *
+   * @param jpaPropertiesHibernateConfig The JPA Hibernate config.
+   * @param schemaService                The schema service.
+   * @param tenantConfig                 The tenant config.
+   */
+  public WorkflowTenantProvisioner(JpaPropertiesHibernateConfig jpaPropertiesHibernateConfig, SchemaService schemaService, TenantConfig tenantConfig) {
 
-    this.applicationContext = applicationContext;
-
-    dataSource = this.applicationContext.getBean(DataSource.class);
-    jpaPropertiesHibernateConfig = this.applicationContext.getBean(JpaPropertiesHibernateConfig.class);
-    schemaService = this.applicationContext.getBean(SchemaService.class);
-    tenantConfig = this.applicationContext.getBean(TenantConfig.class);
+    this.jpaPropertiesHibernateConfig = jpaPropertiesHibernateConfig;
+    this.schemaService = schemaService;
+    this.tenantConfig = tenantConfig;
   }
 
   @SuppressWarnings("java:S2077") // Suppress "Make sure using dynamically formatted SQL query is safe here" false positive because schema is validated using the SchemaUtility.
   @Override
-  public void provision() throws SQLException {
+  public void provision(DataSource dataSource) throws SQLException {
 
     try (final Connection connection = dataSource.getConnection()) {
       final String baseSchema = jpaPropertiesHibernateConfig.getDefaultSchema();
@@ -75,7 +76,7 @@ public class WorkflowTenantProvisioner implements TenantProvisioner {
             final String tenant = foundSchema.replaceFirst(String.format("%s$", schema), "");
 
             if (tenantConfig.getInitializeTenants()) {
-              schemaService.initializeTenantSchema(tenant, foundSchema);
+              schemaService.initializeTenantSchema(dataSource, tenant, foundSchema);
             } else {
               schemaService.setTenantSchemaState(
                 tenant,
@@ -91,15 +92,15 @@ public class WorkflowTenantProvisioner implements TenantProvisioner {
   }
 
   @Override
-  public void createTenant(Connection connection, String tenant, String schema) throws SQLException {
+  public void createTenant(DataSource dataSource, String tenant, String schema) throws SQLException {
 
-    schemaService.initializeTenantSchema(tenant, schema);
+    schemaService.initializeTenantSchema(dataSource, tenant, schema);
   }
 
   @Override
-  public void deleteTenant(Connection connection, String tenant, String schema) throws SQLException {
+  public void deleteTenant(DataSource dataSource, String tenant, String schema) throws SQLException {
 
-    schemaService.dropSchema(connection, schema);
+    schemaService.dropSchema(dataSource.getConnection(), schema);
     schemaService.deleteTenentSchemaState(tenant);
   }
 
