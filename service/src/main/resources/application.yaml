@@ -139,6 +139,7 @@ tenant:
 
   # These paths are "startsWith" pattern matching paths.
   tenantless-paths:
+    - api-docs.yaml
 
 okapi:
   url: ${OKAPI_URL:http://localhost:9130}
@@ -185,6 +186,9 @@ spring:
     activate:
       on-profile: 'openapi'
 
+server:
+  port: 8081
+
 tenant:
-  recreate-tenants: true
   initialize-tenants: true
+  recreate-tenants: true
