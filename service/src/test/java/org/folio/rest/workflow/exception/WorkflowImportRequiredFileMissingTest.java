@@ -1,6 +1,7 @@
 package org.folio.rest.workflow.exception;
 
 import static org.folio.spring.test.mock.MockMvcConstant.UUID;
+import static org.folio.spring.test.mock.MockMvcConstant.VALUE;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -12,7 +13,7 @@ class WorkflowImportRequiredFileMissingTest {
   @Test
   void workflowImportRequiredFileMissingWorksTest() {
     WorkflowImportRequiredFileMissing exception = Assertions.assertThrows(WorkflowImportRequiredFileMissing.class, () -> {
-      throw new WorkflowImportRequiredFileMissing(UUID);
+      throw new WorkflowImportRequiredFileMissing(UUID, VALUE);
     });
 
     assertNotNull(exception);
@@ -22,7 +23,7 @@ class WorkflowImportRequiredFileMissingTest {
   @Test
   void workflowImportRequiredFileMissingWorksWithChildExceptionTest() {
     WorkflowImportRequiredFileMissing exception = Assertions.assertThrows(WorkflowImportRequiredFileMissing.class, () -> {
-      throw new WorkflowImportRequiredFileMissing(UUID, new RuntimeException("Additional Exception"));
+      throw new WorkflowImportRequiredFileMissing(UUID, VALUE, new RuntimeException("Additional Exception"));
     });
 
     assertNotNull(exception);

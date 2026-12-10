@@ -13,7 +13,7 @@ class WorkflowCreateAlreadyExistsExceptionTest {
   @Test
   void workflowCreateAlreadyExistsExceptionTest() {
     WorkflowCreateAlreadyExistsException exception = Assertions.assertThrows(WorkflowCreateAlreadyExistsException.class, () -> {
-      throw new WorkflowCreateAlreadyExistsException(UUID, VALUE);
+      throw new WorkflowCreateAlreadyExistsException(UUID, VALUE, VALUE);
     });
 
     assertNotNull(exception);
@@ -24,7 +24,7 @@ class WorkflowCreateAlreadyExistsExceptionTest {
   @Test
   void workflowCreateAlreadyExistsExceptionChildExceptionTest() {
     WorkflowCreateAlreadyExistsException exception = Assertions.assertThrows(WorkflowCreateAlreadyExistsException.class, () -> {
-      throw new WorkflowCreateAlreadyExistsException(UUID, VALUE, new RuntimeException("Additional Exception"));
+      throw new WorkflowCreateAlreadyExistsException(UUID, VALUE, VALUE, new RuntimeException("Additional Exception"));
     });
 
     assertNotNull(exception);

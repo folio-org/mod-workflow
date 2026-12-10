@@ -42,8 +42,8 @@ class WorkflowControllerAdviceTest {
   private static final EntityNotFoundException ENF_EXC1 = new EntityNotFoundException(VALUE);
   private static final EntityNotFoundException ENF_EXC2 = new EntityNotFoundException(VALUE, R_EXC);
 
-  private static final WorkflowCreateAlreadyExistsException WCAE_EXC1 = new WorkflowCreateAlreadyExistsException(VALUE, VALUE);
-  private static final WorkflowCreateAlreadyExistsException WCAE_EXC2 = new WorkflowCreateAlreadyExistsException(VALUE, VALUE, R_EXC);
+  private static final WorkflowCreateAlreadyExistsException WCAE_EXC1 = new WorkflowCreateAlreadyExistsException(VALUE, VALUE, VALUE);
+  private static final WorkflowCreateAlreadyExistsException WCAE_EXC2 = new WorkflowCreateAlreadyExistsException(VALUE, VALUE, VALUE, R_EXC);
 
   private static final WorkflowDeploymentNotActivated WDNA_EXC1 = new WorkflowDeploymentNotActivated(VALUE);
   private static final WorkflowDeploymentNotActivated WDNA_EXC2 = new WorkflowDeploymentNotActivated(VALUE, R_EXC);
@@ -51,8 +51,8 @@ class WorkflowControllerAdviceTest {
   private static final WorkflowNotFoundException WNF_EXC1 = new WorkflowNotFoundException(VALUE, VALUE);
   private static final WorkflowNotFoundException WNF_EXC2 = new WorkflowNotFoundException(VALUE, VALUE, R_EXC);
 
-  private static final WorkflowAlreadyActiveException WAA_EXC1 = new WorkflowAlreadyActiveException(VALUE);
-  private static final WorkflowAlreadyActiveException WAA_EXC2 = new WorkflowAlreadyActiveException(VALUE, R_EXC);
+  private static final WorkflowAlreadyActiveException WAA_EXC1 = new WorkflowAlreadyActiveException(VALUE, VALUE);
+  private static final WorkflowAlreadyActiveException WAA_EXC2 = new WorkflowAlreadyActiveException(VALUE, VALUE, R_EXC);
 
   private static final WorkflowDeploymentException WD_EXC1 = new WorkflowDeploymentException();
 
@@ -66,17 +66,17 @@ class WorkflowControllerAdviceTest {
   private static final WorkflowEngineServiceException WES_EXC3 = new WorkflowEngineServiceException(INT_VALUE);
   private static final WorkflowEngineServiceException WES_EXC4 = new WorkflowEngineServiceException(INT_VALUE, R_EXC);
 
-  private static final WorkflowImportAlreadyImported WIAI_EXC1 = new WorkflowImportAlreadyImported(VALUE);
-  private static final WorkflowImportAlreadyImported WIAI_EXC2 = new WorkflowImportAlreadyImported(VALUE, R_EXC);
+  private static final WorkflowImportAlreadyImported WIAI_EXC1 = new WorkflowImportAlreadyImported(VALUE, VALUE);
+  private static final WorkflowImportAlreadyImported WIAI_EXC2 = new WorkflowImportAlreadyImported(VALUE, VALUE, R_EXC);
 
-  private static final WorkflowImportInvalidOrMissingProperty WIIOMP_EXC1 = new WorkflowImportInvalidOrMissingProperty(VALUE, VALUE);
-  private static final WorkflowImportInvalidOrMissingProperty WIIOMP_EXC2 = new WorkflowImportInvalidOrMissingProperty(VALUE, VALUE, R_EXC);
+  private static final WorkflowImportInvalidOrMissingProperty WIIOMP_EXC1 = new WorkflowImportInvalidOrMissingProperty(VALUE, VALUE, VALUE);
+  private static final WorkflowImportInvalidOrMissingProperty WIIOMP_EXC2 = new WorkflowImportInvalidOrMissingProperty(VALUE, VALUE, VALUE, R_EXC);
 
-  private static final WorkflowImportJsonFileIsDirectory WIJFID_EXC1 = new WorkflowImportJsonFileIsDirectory(VALUE);
-  private static final WorkflowImportJsonFileIsDirectory WIJFID_EXC2 = new WorkflowImportJsonFileIsDirectory(VALUE, R_EXC);
+  private static final WorkflowImportJsonFileIsDirectory WIJFID_EXC1 = new WorkflowImportJsonFileIsDirectory(VALUE, VALUE);
+  private static final WorkflowImportJsonFileIsDirectory WIJFID_EXC2 = new WorkflowImportJsonFileIsDirectory(VALUE, VALUE, R_EXC);
 
-  private static final WorkflowImportRequiredFileMissing WIRFM_EXC1 = new WorkflowImportRequiredFileMissing(VALUE);
-  private static final WorkflowImportRequiredFileMissing WIRFM_EXC2 = new WorkflowImportRequiredFileMissing(VALUE, R_EXC);
+  private static final WorkflowImportRequiredFileMissing WIRFM_EXC1 = new WorkflowImportRequiredFileMissing(VALUE, VALUE);
+  private static final WorkflowImportRequiredFileMissing WIRFM_EXC2 = new WorkflowImportRequiredFileMissing(VALUE, VALUE, R_EXC);
 
   private WorkflowControllerAdvice advice;
 
