@@ -51,7 +51,36 @@ public class WorkflowTenantProvisioner implements TenantProvisioner {
   @Override
   public void provision(DataSource dataSource) throws SQLException {
 
-    // Workflow does not need any special provisioning.
+    try (final Connection connection = dataSource.getConnection()) {
+      final String baseSchema = jpaPropertiesHibernateConfig.getDefaultSchema();
+
+      if (baseSchema == null || baseSchema.trim().isEmpty()) {
+        throw new IllegalArgumentException("The base schema is not and must be defined, such as via DB_SCHEMA.");
+      }
+
+      final String schema = "_" + normalizeSchema(baseSchema);
+
+      validateSchema(schema);
+
+      final String query = String.format(QUERY_SELECT_SCHEMAS, schema);
+
+      LOG.debug("Searching database for existing schemas, using name '{}'.", schema);
+
+      try (final Statement statement = connection.createStatement()) {
+        if (statement.execute(query)) {
+          final ResultSet resultSet = statement.getResultSet();
+
+          while (resultSet.next()) {
+            final String foundSchema = resultSet.getString(1);
+            final String tenant = foundSchema.replaceFirst(String.format("%s$", schema), "");
+
+            schemaService.mapTenantSchemaState(tenant, (key, value) -> {
+              return SchemaState.PROVISIONED;
+            });
+          }
+        }
+      }
+    }
   }
 
   @Override
