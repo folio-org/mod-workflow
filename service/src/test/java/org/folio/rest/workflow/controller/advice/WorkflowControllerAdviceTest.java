@@ -48,8 +48,8 @@ class WorkflowControllerAdviceTest {
   private static final WorkflowDeploymentNotActivated WDNA_EXC1 = new WorkflowDeploymentNotActivated(VALUE);
   private static final WorkflowDeploymentNotActivated WDNA_EXC2 = new WorkflowDeploymentNotActivated(VALUE, R_EXC);
 
-  private static final WorkflowNotFoundException WNF_EXC1 = new WorkflowNotFoundException(VALUE);
-  private static final WorkflowNotFoundException WNF_EXC2 = new WorkflowNotFoundException(VALUE, R_EXC);
+  private static final WorkflowNotFoundException WNF_EXC1 = new WorkflowNotFoundException(VALUE, VALUE);
+  private static final WorkflowNotFoundException WNF_EXC2 = new WorkflowNotFoundException(VALUE, VALUE, R_EXC);
 
   private static final WorkflowAlreadyActiveException WAA_EXC1 = new WorkflowAlreadyActiveException(VALUE);
   private static final WorkflowAlreadyActiveException WAA_EXC2 = new WorkflowAlreadyActiveException(VALUE, R_EXC);

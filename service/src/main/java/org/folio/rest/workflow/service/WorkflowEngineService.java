@@ -14,6 +14,7 @@ import org.folio.rest.workflow.exception.WorkflowEngineServiceException;
 import org.folio.rest.workflow.exception.WorkflowNotFoundException;
 import org.folio.rest.workflow.model.Workflow;
 import org.folio.rest.workflow.model.repo.WorkflowRepo;
+import org.folio.spring.tenant.storage.ThreadLocalStorage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.http.HttpEntity;
@@ -123,7 +124,7 @@ public class WorkflowEngineService {
    */
   public void exists(String workflowId) throws WorkflowNotFoundException {
     if (!workflowRepo.existsById(workflowId)) {
-      throw new WorkflowNotFoundException(workflowId);
+      throw new WorkflowNotFoundException(workflowId, ThreadLocalStorage.getTenant());
     }
   }
 
@@ -133,7 +134,7 @@ public class WorkflowEngineService {
     WorkflowOperationalDto workflow = workflowRepo.getViewById(workflowId, WorkflowOperationalDto.class);
 
     if (workflow == null) {
-      throw new WorkflowNotFoundException(workflowId);
+      throw new WorkflowNotFoundException(workflowId, tenant);
     }
 
     String id = workflow.getDeploymentId();
@@ -156,12 +157,12 @@ public class WorkflowEngineService {
       final ResponseEntity<JsonNode> response = exchange(url, HttpMethod.POST, contextHttpEntity, JsonNode.class, params);
 
       if (response.getStatusCode() == HttpStatus.NOT_FOUND) {
-        throw new WorkflowNotFoundException(workflowId);
+        throw new WorkflowNotFoundException(workflowId, tenant);
       }
 
       return response.getBody();
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to start workflow: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to start workflow for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
   }
 
@@ -171,7 +172,7 @@ public class WorkflowEngineService {
     WorkflowOperationalDto workflow = workflowRepo.getViewById(workflowId, WorkflowOperationalDto.class);
 
     if (workflow == null) {
-      throw new WorkflowNotFoundException(workflowId);
+      throw new WorkflowNotFoundException(workflowId, tenant);
     }
 
     String id = workflow.getDeploymentId();
@@ -228,10 +229,11 @@ public class WorkflowEngineService {
           deactivate(id, tenant, token);
         } catch (WorkflowEngineServiceException e) {
           final String message = String.format(
-            "Failed to delete Workflow ID '%s' for Deployment ID '%s' and Version Tag '%s' due to deactivation failure: %s!",
+            "Failed to delete Workflow ID '%s' for Deployment ID '%s', Version Tag '%s', and tenant '%s' due to deactivation failure: %s!",
             id,
             deploymentId,
             version,
+            tenant,
             e.getMessage()
           );
 
@@ -304,7 +306,7 @@ public class WorkflowEngineService {
     try {
       return exchange(url, HttpMethod.GET, httpEntity, ArrayNode.class, params);
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to deployment definition: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to deployment definition for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
   }
 
@@ -329,7 +331,7 @@ public class WorkflowEngineService {
 
       throw new WorkflowEngineServiceException("Unable to get workflow process instance history from workflow engine!");
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to fetch process instance history: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to fetch process instance history for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
   }
 
@@ -355,7 +357,7 @@ public class WorkflowEngineService {
 
       return incidents;
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to fetch incident history: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to fetch incident history for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
   }
 
@@ -398,10 +400,10 @@ public class WorkflowEngineService {
         }
       }
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to send workflow request: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to send workflow request for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
 
-    throw new WorkflowEngineServiceException("Unable to get updated workflow from workflow engine!");
+    throw new WorkflowEngineServiceException(String.format("Unable to get updated workflow from workflow engine for tenant '%s'!", tenant));
   }
 
   private HttpHeaders headers(String tenant, String token) {

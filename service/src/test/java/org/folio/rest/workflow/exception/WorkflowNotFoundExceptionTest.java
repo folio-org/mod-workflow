@@ -12,7 +12,7 @@ class WorkflowNotFoundExceptionTest {
   @Test
   void workflowNotFoundExceptionWorksTest() {
     WorkflowNotFoundException exception = Assertions.assertThrows(WorkflowNotFoundException.class, () -> {
-      throw new WorkflowNotFoundException(VALUE);
+      throw new WorkflowNotFoundException(VALUE, VALUE);
     });
 
     assertNotNull(exception);

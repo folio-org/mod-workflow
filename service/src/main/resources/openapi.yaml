@@ -8893,39 +8893,97 @@ components:
       properties:
         _links:
           $ref: "#/components/schemas/Links"
-    EntityModelWorkflow:
+    EntityModelTrigger:
       type: object
       properties:
-        active:
-          type: boolean
-        checksum:
-          type: string
-        createdOn:
-          type: string
-          format: date-time
-        deploymentId:
+        name:
           type: string
         description:
           type: string
-        historyTimeToLive:
+        pathPattern:
+          type: string
+        method:
+          type: string
+          enum:
+          - GET
+          - HEAD
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
+          - TRACE
+        _links:
+          $ref: "#/components/schemas/Links"
+    PageMetadata:
+      type: object
+      properties:
+        size:
           type: integer
-          format: int32
-          minimum: 0
-        initialContext:
+          format: int64
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int64
+        number:
+          type: integer
+          format: int64
+    PagedModelEntityModelTrigger:
+      type: object
+      properties:
+        _embedded:
           type: object
-          additionalProperties:
-            $ref: "#/components/schemas/JsonNode"
+          properties:
+            triggers:
+              type: array
+              items:
+                $ref: "#/components/schemas/EntityModelTrigger"
+        _links:
+          $ref: "#/components/schemas/Links"
+        page:
+          $ref: "#/components/schemas/PageMetadata"
+    CollectionModelEntityModelTrigger:
+      type: object
+      properties:
+        _embedded:
+          type: object
+          properties:
+            triggers:
+              type: array
+              items:
+                $ref: "#/components/schemas/EntityModelTrigger"
+        _links:
+          $ref: "#/components/schemas/Links"
+    EntityModelNode:
+      type: object
+      properties:
         name:
           type: string
-        setup:
-          $ref: "#/components/schemas/Setup"
-        updatedOn:
+        description:
           type: string
-          format: date-time
-        versionTag:
+        deserializeAs:
+          type: string
+          readOnly: true
+        identifier:
           type: string
         _links:
           $ref: "#/components/schemas/Links"
+    PagedModelEntityModelNode:
+      type: object
+      properties:
+        _embedded:
+          type: object
+          properties:
+            nodes:
+              type: array
+              items:
+                $ref: "#/components/schemas/EntityModelNode"
+        _links:
+          $ref: "#/components/schemas/Links"
+        page:
+          $ref: "#/components/schemas/PageMetadata"
     JsonNode:
       type: object
       properties:
@@ -8995,21 +9053,39 @@ components:
           type: boolean
         asyncBefore:
           type: boolean
-    PageMetadata:
+    EntityModelWorkflow:
       type: object
       properties:
-        size:
+        active:
+          type: boolean
+        checksum:
+          type: string
+        createdOn:
+          type: string
+          format: date-time
+        deploymentId:
+          type: string
+        description:
+          type: string
+        historyTimeToLive:
           type: integer
-          format: int64
-        totalElements:
-          type: integer
-          format: int64
-        totalPages:
-          type: integer
-          format: int64
-        number:
-          type: integer
-          format: int64
+          format: int32
+          minimum: 0
+        initialContext:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/JsonNode"
+        name:
+          type: string
+        setup:
+          $ref: "#/components/schemas/Setup"
+        updatedOn:
+          type: string
+          format: date-time
+        versionTag:
+          type: string
+        _links:
+          $ref: "#/components/schemas/Links"
     PagedModelEntityModelWorkflow:
       type: object
       properties:
@@ -9047,82 +9123,6 @@ components:
                 $ref: "#/components/schemas/NodeResponse"
         _links:
           $ref: "#/components/schemas/Links"
-    EntityModelTrigger:
-      type: object
-      properties:
-        name:
-          type: string
-        description:
-          type: string
-        pathPattern:
-          type: string
-        method:
-          type: string
-          enum:
-          - GET
-          - HEAD
-          - POST
-          - PUT
-          - PATCH
-          - DELETE
-          - OPTIONS
-          - TRACE
-        _links:
-          $ref: "#/components/schemas/Links"
-    PagedModelEntityModelTrigger:
-      type: object
-      properties:
-        _embedded:
-          type: object
-          properties:
-            triggers:
-              type: array
-              items:
-                $ref: "#/components/schemas/EntityModelTrigger"
-        _links:
-          $ref: "#/components/schemas/Links"
-        page:
-          $ref: "#/components/schemas/PageMetadata"
-    CollectionModelEntityModelTrigger:
-      type: object
-      properties:
-        _embedded:
-          type: object
-          properties:
-            triggers:
-              type: array
-              items:
-                $ref: "#/components/schemas/EntityModelTrigger"
-        _links:
-          $ref: "#/components/schemas/Links"
-    EntityModelNode:
-      type: object
-      properties:
-        name:
-          type: string
-        description:
-          type: string
-        deserializeAs:
-          type: string
-          readOnly: true
-        identifier:
-          type: string
-        _links:
-          $ref: "#/components/schemas/Links"
-    PagedModelEntityModelNode:
-      type: object
-      properties:
-        _embedded:
-          type: object
-          properties:
-            nodes:
-              type: array
-              items:
-                $ref: "#/components/schemas/EntityModelNode"
-        _links:
-          $ref: "#/components/schemas/Links"
-        page:
-          $ref: "#/components/schemas/PageMetadata"
     NodeRequestBody:
       type: object
       properties:

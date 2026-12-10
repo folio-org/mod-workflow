@@ -86,8 +86,7 @@ spring:
       default_schema: ${DB_SCHEMA:mod_workflow}
 
     generate-ddl: false
-    hibernate.ddl-auto: update
-    #hibernate.hbm2ddl.auto: none
+    hibernate.ddl-auto: none
     open-in-view: true
     show-sql: false
 
@@ -139,7 +138,9 @@ tenant:
 
   # These paths are "startsWith" pattern matching paths.
   tenantless-paths:
-    - api-docs.yaml
+  - /api-docs
+  - /api-docs.yaml
+  - /v3/api-docs
 
 okapi:
   url: ${OKAPI_URL:http://localhost:9130}
