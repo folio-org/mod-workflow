@@ -381,7 +381,7 @@
 
               <!-- Stub out tenant token header so that TenantFilter is happy. -->
               <headers>
-                <x-okapi-tenant>token_stub</x-okapi-tenant>
+                <x-okapi-tenant>diku</x-okapi-tenant>
               </headers>
             </configuration>
 

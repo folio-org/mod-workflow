@@ -7815,14 +7815,14 @@ paths:
         schema:
           type: string
       responses:
-        "404":
-          description: Not Found
         "500":
           description: Internal Server Error
           content:
             application/vnd.hal+json:
               schema:
-                $ref: "#/components/schemas/ResponseErrors"
+                type: string
+        "404":
+          description: Not Found
         "204":
           description: No Content
           content:
@@ -8039,14 +8039,14 @@ paths:
         schema:
           type: string
       responses:
-        "404":
-          description: Not Found
+        "500":
+          description: Internal Server Error
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
+        "404":
+          description: Not Found
           content:
             application/vnd.hal+json:
               schema:
@@ -8086,14 +8086,14 @@ paths:
         schema:
           type: string
       responses:
-        "404":
-          description: Not Found
+        "500":
+          description: Internal Server Error
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
+        "404":
+          description: Not Found
           content:
             application/vnd.hal+json:
               schema:
@@ -8139,14 +8139,14 @@ paths:
               $ref: "#/components/schemas/JsonNode"
         required: true
       responses:
-        "404":
-          description: Not Found
+        "500":
+          description: Internal Server Error
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
+        "404":
+          description: Not Found
           content:
             application/vnd.hal+json:
               schema:
@@ -8194,18 +8194,18 @@ paths:
             application/vnd.hal+json:
               schema:
                 type: string
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8298,18 +8298,18 @@ paths:
             application/vnd.hal+json:
               schema:
                 type: string
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8333,18 +8333,18 @@ paths:
         schema:
           type: string
       responses:
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8376,14 +8376,14 @@ paths:
         schema:
           type: string
       responses:
-        "404":
-          description: Not Found
+        "500":
+          description: Internal Server Error
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
+        "404":
+          description: Not Found
           content:
             application/vnd.hal+json:
               schema:
@@ -8432,18 +8432,18 @@ paths:
           format: int32
           default: 20
       responses:
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8469,18 +8469,18 @@ paths:
       summary: Actuator root web endpoint
       operationId: links
       responses:
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8524,18 +8524,18 @@ paths:
       summary: Actuator web endpoint 'info'
       operationId: info
       responses:
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8567,18 +8567,18 @@ paths:
       summary: Actuator web endpoint 'health'
       operationId: health
       responses:
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8609,18 +8609,18 @@ paths:
       - action-controller
       operationId: getActions
       responses:
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8663,18 +8663,18 @@ paths:
         schema:
           type: string
       responses:
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8715,18 +8715,18 @@ paths:
         schema:
           type: string
       responses:
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
         "404":
           description: Not Found
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
         "204":
           description: No Content
           content:
@@ -8762,14 +8762,14 @@ paths:
         schema:
           type: string
       responses:
-        "404":
-          description: Not Found
+        "500":
+          description: Internal Server Error
           content:
             application/vnd.hal+json:
               schema:
                 type: string
-        "500":
-          description: Internal Server Error
+        "404":
+          description: Not Found
           content:
             application/vnd.hal+json:
               schema:
@@ -8893,6 +8893,39 @@ components:
       properties:
         _links:
           $ref: "#/components/schemas/Links"
+    EntityModelWorkflow:
+      type: object
+      properties:
+        active:
+          type: boolean
+        checksum:
+          type: string
+        createdOn:
+          type: string
+          format: date-time
+        deploymentId:
+          type: string
+        description:
+          type: string
+        historyTimeToLive:
+          type: integer
+          format: int32
+          minimum: 0
+        initialContext:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/JsonNode"
+        name:
+          type: string
+        setup:
+          $ref: "#/components/schemas/Setup"
+        updatedOn:
+          type: string
+          format: date-time
+        versionTag:
+          type: string
+        _links:
+          $ref: "#/components/schemas/Links"
     JsonNode:
       type: object
       properties:
@@ -8962,39 +8995,6 @@ components:
           type: boolean
         asyncBefore:
           type: boolean
-    EntityModelWorkflow:
-      type: object
-      properties:
-        active:
-          type: boolean
-        checksum:
-          type: string
-        createdOn:
-          type: string
-          format: date-time
-        deploymentId:
-          type: string
-        description:
-          type: string
-        historyTimeToLive:
-          type: integer
-          format: int32
-          minimum: 0
-        initialContext:
-          type: object
-          additionalProperties:
-            $ref: "#/components/schemas/JsonNode"
-        name:
-          type: string
-        setup:
-          $ref: "#/components/schemas/Setup"
-        updatedOn:
-          type: string
-          format: date-time
-        versionTag:
-          type: string
-        _links:
-          $ref: "#/components/schemas/Links"
     PageMetadata:
       type: object
       properties:
@@ -9024,6 +9024,17 @@ components:
           $ref: "#/components/schemas/Links"
         page:
           $ref: "#/components/schemas/PageMetadata"
+    CollectionModelObject:
+      type: object
+      properties:
+        _embedded:
+          type: object
+          properties:
+            objects:
+              type: array
+              items: {}
+        _links:
+          $ref: "#/components/schemas/Links"
     CollectionModelNode:
       type: object
       properties:
@@ -9036,45 +9047,6 @@ components:
                 $ref: "#/components/schemas/NodeResponse"
         _links:
           $ref: "#/components/schemas/Links"
-    CollectionModelObject:
-      type: object
-      properties:
-        _embedded:
-          type: object
-          properties:
-            objects:
-              type: array
-              items: {}
-        _links:
-          $ref: "#/components/schemas/Links"
-    EntityModelNode:
-      type: object
-      properties:
-        name:
-          type: string
-        description:
-          type: string
-        deserializeAs:
-          type: string
-          readOnly: true
-        identifier:
-          type: string
-        _links:
-          $ref: "#/components/schemas/Links"
-    PagedModelEntityModelNode:
-      type: object
-      properties:
-        _embedded:
-          type: object
-          properties:
-            nodes:
-              type: array
-              items:
-                $ref: "#/components/schemas/EntityModelNode"
-        _links:
-          $ref: "#/components/schemas/Links"
-        page:
-          $ref: "#/components/schemas/PageMetadata"
     EntityModelTrigger:
       type: object
       properties:
@@ -9123,6 +9095,34 @@ components:
                 $ref: "#/components/schemas/EntityModelTrigger"
         _links:
           $ref: "#/components/schemas/Links"
+    EntityModelNode:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        deserializeAs:
+          type: string
+          readOnly: true
+        identifier:
+          type: string
+        _links:
+          $ref: "#/components/schemas/Links"
+    PagedModelEntityModelNode:
+      type: object
+      properties:
+        _embedded:
+          type: object
+          properties:
+            nodes:
+              type: array
+              items:
+                $ref: "#/components/schemas/EntityModelNode"
+        _links:
+          $ref: "#/components/schemas/Links"
+        page:
+          $ref: "#/components/schemas/PageMetadata"
     NodeRequestBody:
       type: object
       properties:
