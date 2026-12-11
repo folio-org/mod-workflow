@@ -39,7 +39,7 @@ public class OkapiDiscoveryService {
   @Value("${okapi.url}")
   private String okapiUrl;
 
-  @Value("${okapi.camunda.base-path:/}")
+  @Value("${okapi.camunda.base-path:/camunda/}")
   private String basePath;
 
   private final HttpService httpService;
