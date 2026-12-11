@@ -145,7 +145,7 @@ tenant:
 okapi:
   url: ${OKAPI_URL:http://localhost:9130}
   camunda:
-    rest-path: /camunda
+    base-path: /camunda
 
 # https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html
 management:
