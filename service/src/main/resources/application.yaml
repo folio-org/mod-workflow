@@ -137,17 +137,18 @@ tenant:
 
   schema-scripts:
 
-  # These paths are "startsWith" pattern matching paths.
+  # Paths that end in slash ('/') designate wildcard for that directory path, such as '/api-docs' and '/api-docs/*'.
+  # All other paths are exact match, including case-sensitivity.
   tenantless-paths:
   - /_/
-  - /api-docs
+  - /api-docs/
   - /api-docs.yaml
-  - /v3/api-docs
+  - /favicon.ico
 
 okapi:
   url: ${OKAPI_URL:http://localhost:9130}
   camunda:
-    base-path: /camunda
+    base-path: /camunda/
 
 # https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html
 management:
