@@ -42,11 +42,18 @@ public class OkapiDiscoveryService {
   @Value("${okapi.camunda.base-path:/}")
   private String basePath;
 
-  private HttpService httpService;
+  private final HttpService httpService;
 
-  private JsonMapper mapper;
+  private final JsonMapper mapper;
 
+  /**
+   * Initializer.
+   *
+   * @param httpService The HTTP service.
+   * @param mapper      The JSON mapper.
+   */
   public OkapiDiscoveryService(HttpService httpService, JsonMapper mapper) {
+
     this.httpService = httpService;
     this.mapper = mapper;
   }
