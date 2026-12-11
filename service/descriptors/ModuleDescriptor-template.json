@@ -220,7 +220,7 @@
       "handlers" : [
         {
           "methods" : [ "GET" ],
-          "pathPattern" : "/workflow/_/jsonSchemas"
+          "pathPattern" : "/_/jsonSchemas"
         }
       ]
     },
@@ -231,7 +231,7 @@
       "handlers" : [
         {
           "methods" : [ "GET" ],
-          "pathPattern" : "/workflow/_/ramls"
+          "pathPattern" : "/_/ramls"
         }
       ]
     },
@@ -242,7 +242,7 @@
       "handlers" : [
         {
           "methods" : [ "POST", "DELETE" ],
-          "pathPattern" : "/workflow/_/tenant"
+          "pathPattern" : "/_/tenant"
         }
       ]
     }

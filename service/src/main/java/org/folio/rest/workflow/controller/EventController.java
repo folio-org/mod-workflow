@@ -37,7 +37,7 @@ import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
 @RestController
-@RequestMapping("/events")
+@RequestMapping("/workflow/events")
 public class EventController {
 
   private static final Logger LOG = LoggerFactory.getLogger(EventController.class);

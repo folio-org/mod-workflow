@@ -26,6 +26,7 @@ spring:
   liquibase.changeLog: classpath:/changelog/changelog-master.xml
 
   data.rest:
+    base-path: /workflow
     returnBodyOnCreate: true
     returnBodyOnUpdate: true
 
@@ -130,7 +131,15 @@ tenant:
   domain-packages:
     - org.folio.rest.workflow.components
     - org.folio.rest.workflow.model
+
   schema-scripts:
+
+  # These paths are "startsWith" pattern matching paths.
+  tenantless-paths:
+  - /_/
+  - /api-docs
+  - /api-docs.yaml
+  - /v3/api-docs
 
 okapi:
   url: ${OKAPI_URL:http://localhost:9130}

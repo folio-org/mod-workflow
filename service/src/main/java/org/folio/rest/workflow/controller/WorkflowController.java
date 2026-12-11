@@ -35,7 +35,7 @@ import org.springframework.web.multipart.MultipartFile;
 import tools.jackson.databind.JsonNode;
 
 @RestController
-@RequestMapping("/workflows")
+@RequestMapping("/workflow/workflows")
 public class WorkflowController {
 
   private static final Log LOG = LogFactory.getLog(WorkflowController.class);

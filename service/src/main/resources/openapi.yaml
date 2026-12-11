@@ -12,7 +12,7 @@ tags:
     description: Spring Boot Actuator Web API Documentation
     url: https://docs.spring.io/spring-boot/docs/current/actuator-api/html/
 paths:
-  /nodes:
+  /workflow/nodes:
     get:
       tags:
       - node-entity-controller
@@ -75,7 +75,7 @@ paths:
             application/vnd.hal+json:
               schema:
                 $ref: "#/components/schemas/EntityModelNode"
-  /nodes/{id}:
+  /workflow/nodes/{id}:
     get:
       tags:
       - node-entity-controller
@@ -170,7 +170,7 @@ paths:
                 $ref: "#/components/schemas/EntityModelNode"
         "204":
           description: No Content
-  /profile:
+  /workflow/profile:
     get:
       tags:
       - profile-controller
@@ -182,7 +182,7 @@ paths:
             application/vnd.hal+json:
               schema:
                 $ref: "#/components/schemas/RepresentationModelObject"
-  /profile/nodes:
+  /workflow/profile/nodes:
     get:
       tags:
       - profile-controller
@@ -200,7 +200,7 @@ paths:
             application/schema+json:
               schema:
                 $ref: "#/components/schemas/JsonSchema"
-  /profile/triggers:
+  /workflow/profile/triggers:
     get:
       tags:
       - profile-controller
@@ -218,7 +218,7 @@ paths:
             application/schema+json:
               schema:
                 $ref: "#/components/schemas/JsonSchema"
-  /profile/workflows:
+  /workflow/profile/workflows:
     get:
       tags:
       - profile-controller
@@ -236,7 +236,7 @@ paths:
             application/schema+json:
               schema:
                 $ref: "#/components/schemas/JsonSchema"
-  /triggers:
+  /workflow/triggers:
     get:
       tags:
       - trigger-entity-controller
@@ -299,7 +299,7 @@ paths:
             application/vnd.hal+json:
               schema:
                 $ref: "#/components/schemas/EntityModelTrigger"
-  /triggers/search/findViewAllBy:
+  /workflow/triggers/search/findViewAllBy:
     get:
       tags:
       - trigger-search-controller
@@ -3948,7 +3948,7 @@ paths:
                 $ref: "#/components/schemas/CollectionModelEntityModelTrigger"
         "404":
           description: Not Found
-  /triggers/{id}:
+  /workflow/triggers/{id}:
     get:
       tags:
       - trigger-entity-controller
@@ -4043,7 +4043,7 @@ paths:
                 $ref: "#/components/schemas/EntityModelTrigger"
         "204":
           description: No Content
-  /workflows:
+  /workflow/workflows:
     get:
       tags:
       - workflow-entity-controller
@@ -4106,7 +4106,7 @@ paths:
             application/vnd.hal+json:
               schema:
                 $ref: "#/components/schemas/EntityModelWorkflow"
-  /workflows/search/countAll:
+  /workflow/workflows/search/countAll:
     get:
       tags:
       - workflow-search-controller
@@ -4121,7 +4121,7 @@ paths:
                 format: int64
         "404":
           description: Not Found
-  /workflows/search/existsByIdAndVersionTag:
+  /workflow/workflows/search/existsByIdAndVersionTag:
     get:
       tags:
       - workflow-search-controller
@@ -4144,7 +4144,7 @@ paths:
                 type: boolean
         "404":
           description: Not Found
-  /workflows/search/getViewById:
+  /workflow/workflows/search/getViewById:
     get:
       tags:
       - workflow-search-controller
@@ -7797,7 +7797,7 @@ paths:
                 $ref: "#/components/schemas/EntityModelWorkflow"
         "404":
           description: Not Found
-  /workflows/{id}:
+  /workflow/workflows/{id}:
     get:
       tags:
       - workflow-entity-controller
@@ -7902,7 +7902,7 @@ paths:
                 $ref: "#/components/schemas/EntityModelWorkflow"
         "204":
           description: No Content
-  /workflows/{id}/nodes:
+  /workflow/workflows/{id}/nodes:
     get:
       tags:
       - workflow-property-reference-controller
@@ -7996,7 +7996,7 @@ paths:
                 $ref: "#/components/schemas/CollectionModelNode"
         "204":
           description: No Content
-  /workflows/{id}/nodes/{propertyId}:
+  /workflow/workflows/{id}/nodes/{propertyId}:
     get:
       tags:
       - workflow-property-reference-controller
@@ -8022,7 +8022,7 @@ paths:
                 $ref: "#/components/schemas/CollectionModelNode"
         "404":
           description: Not Found
-  /workflows/{id}/deactivate:
+  /workflow/workflows/{id}/deactivate:
     put:
       tags:
       - workflow-controller
@@ -8069,7 +8069,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/WorkflowRequestBody"
-  /workflows/{id}/activate:
+  /workflow/workflows/{id}/activate:
     put:
       tags:
       - workflow-controller
@@ -8116,7 +8116,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/WorkflowRequestBody"
-  /workflows/{id}/start:
+  /workflow/workflows/{id}/start:
     post:
       tags:
       - workflow-controller
@@ -8169,7 +8169,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/JsonNode"
-  /workflows/import:
+  /workflow/workflows/import:
     post:
       tags:
       - workflow-controller
@@ -8218,7 +8218,7 @@ paths:
             application/json:
               schema:
                 type: object
-  /events/**:
+  /workflow/events/**:
     post:
       tags:
       - event-controller
@@ -8359,7 +8359,7 @@ paths:
                 $ref: "#/components/schemas/ResponseErrors"
         "200":
           description: OK
-  /workflows/{id}/history:
+  /workflow/workflows/{id}/history:
     get:
       tags:
       - workflow-controller
@@ -8406,7 +8406,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/JsonNode"
-  /workflows/search:
+  /workflow/workflows/search:
     get:
       tags:
       - workflow-controller
@@ -8462,6 +8462,44 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/JsonNode"
+  /workflow/actions:
+    get:
+      tags:
+      - action-controller
+      operationId: getActions
+      responses:
+        "500":
+          description: Internal Server Error
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
+        "404":
+          description: Not Found
+          content:
+            application/vnd.hal+json:
+              schema:
+                type: string
+        "204":
+          description: No Content
+          content:
+            application/vnd.hal+json:
+              schema:
+                $ref: "#/components/schemas/ResponseErrors"
+        "400":
+          description: Bad Request
+          content:
+            application/vnd.hal+json:
+              schema:
+                $ref: "#/components/schemas/ResponseErrors"
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Action"
   /admin:
     get:
       tags:
@@ -8603,44 +8641,6 @@ paths:
             application/json:
               schema:
                 type: object
-  /actions:
-    get:
-      tags:
-      - action-controller
-      operationId: getActions
-      responses:
-        "500":
-          description: Internal Server Error
-          content:
-            application/vnd.hal+json:
-              schema:
-                type: string
-        "404":
-          description: Not Found
-          content:
-            application/vnd.hal+json:
-              schema:
-                type: string
-        "204":
-          description: No Content
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
-        "400":
-          description: Bad Request
-          content:
-            application/vnd.hal+json:
-              schema:
-                $ref: "#/components/schemas/ResponseErrors"
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Action"
   /_/ramls:
     get:
       tags:
@@ -8745,7 +8745,7 @@ paths:
             application/vnd.hal+json:
               schema:
                 type: object
-  /workflows/{id}/delete:
+  /workflow/workflows/{id}/delete:
     delete:
       tags:
       - workflow-controller
@@ -8984,6 +8984,39 @@ components:
           $ref: "#/components/schemas/Links"
         page:
           $ref: "#/components/schemas/PageMetadata"
+    EntityModelWorkflow:
+      type: object
+      properties:
+        active:
+          type: boolean
+        checksum:
+          type: string
+        createdOn:
+          type: string
+          format: date-time
+        deploymentId:
+          type: string
+        description:
+          type: string
+        historyTimeToLive:
+          type: integer
+          format: int32
+          minimum: 0
+        initialContext:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/JsonNode"
+        name:
+          type: string
+        setup:
+          $ref: "#/components/schemas/Setup"
+        updatedOn:
+          type: string
+          format: date-time
+        versionTag:
+          type: string
+        _links:
+          $ref: "#/components/schemas/Links"
     JsonNode:
       type: object
       properties:
@@ -9053,39 +9086,6 @@ components:
           type: boolean
         asyncBefore:
           type: boolean
-    EntityModelWorkflow:
-      type: object
-      properties:
-        active:
-          type: boolean
-        checksum:
-          type: string
-        createdOn:
-          type: string
-          format: date-time
-        deploymentId:
-          type: string
-        description:
-          type: string
-        historyTimeToLive:
-          type: integer
-          format: int32
-          minimum: 0
-        initialContext:
-          type: object
-          additionalProperties:
-            $ref: "#/components/schemas/JsonNode"
-        name:
-          type: string
-        setup:
-          $ref: "#/components/schemas/Setup"
-        updatedOn:
-          type: string
-          format: date-time
-        versionTag:
-          type: string
-        _links:
-          $ref: "#/components/schemas/Links"
     PagedModelEntityModelWorkflow:
       type: object
       properties:

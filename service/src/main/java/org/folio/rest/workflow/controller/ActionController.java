@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/actions")
+@RequestMapping("/workflow/actions")
 public class ActionController {
 
   private final OkapiDiscoveryService okapiDiscoveryService;
