@@ -8,7 +8,7 @@
       "handlers": [
         {
           "methods": ["GET"],
-          "pathPattern": "/actions",
+          "pathPattern": "/workflow/actions",
           "permissionsRequired": ["workflow.actions.collection.get"]
         }
       ]
@@ -19,12 +19,12 @@
       "handlers": [
         {
           "methods": ["GET"],
-          "pathPattern": "/events/*",
+          "pathPattern": "/workflow/events/*",
           "permissionsRequired": ["workflow.events.collection.get"]
         },
         {
           "methods": ["POST"],
-          "pathPattern": "/events/*",
+          "pathPattern": "/workflow/events/*",
           "permissionsRequired": ["workflow.events.collection.post"]
         }
       ]
@@ -35,27 +35,27 @@
       "handlers": [
         {
           "methods": ["GET"],
-          "pathPattern": "/nodes",
+          "pathPattern": "/workflow/nodes",
           "permissionsRequired": ["workflow.nodes.collection.get"]
         },
         {
           "methods": ["POST"],
-          "pathPattern": "/nodes",
+          "pathPattern": "/workflow/nodes",
           "permissionsRequired": ["workflow.nodes.item.post"]
         },
         {
           "methods": ["DELETE"],
-          "pathPattern": "/nodes/{id}",
+          "pathPattern": "/workflow/nodes/{id}",
           "permissionsRequired": ["workflow.nodes.item.delete"]
         },
         {
           "methods": ["GET"],
-          "pathPattern": "/nodes/{id}",
+          "pathPattern": "/workflow/nodes/{id}",
           "permissionsRequired": ["workflow.nodes.item.get"]
         },
         {
           "methods": ["PUT"],
-          "pathPattern": "/nodes/{id}",
+          "pathPattern": "/workflow/nodes/{id}",
           "permissionsRequired": ["workflow.nodes.item.put"]
         }
       ]
@@ -66,27 +66,27 @@
       "handlers": [
         {
           "methods": ["GET"],
-          "pathPattern": "/triggers",
+          "pathPattern": "/workflow/triggers",
           "permissionsRequired": ["workflow.triggers.collection.get"]
         },
         {
           "methods": ["POST"],
-          "pathPattern": "/triggers",
+          "pathPattern": "/workflow/triggers",
           "permissionsRequired": ["workflow.triggers.item.post"]
         },
         {
           "methods": ["DELETE"],
-          "pathPattern": "/triggers/{id}",
+          "pathPattern": "/workflow/triggers/{id}",
           "permissionsRequired": ["workflow.triggers.item.delete"]
         },
         {
           "methods": ["GET"],
-          "pathPattern": "/triggers/{id}",
+          "pathPattern": "/workflow/triggers/{id}",
           "permissionsRequired": ["workflow.triggers.item.get"]
         },
         {
           "methods": ["PUT"],
-          "pathPattern": "/triggers/{id}",
+          "pathPattern": "/workflow/triggers/{id}",
           "permissionsRequired": ["workflow.triggers.item.put"]
         }
       ]
@@ -97,27 +97,27 @@
       "handlers": [
         {
           "methods": ["GET"],
-          "pathPattern": "/tasks",
+          "pathPattern": "/workflow/tasks",
           "permissionsRequired": ["workflow.tasks.collection.get"]
         },
         {
           "methods": ["POST"],
-          "pathPattern": "/tasks",
+          "pathPattern": "/workflow/tasks",
           "permissionsRequired": ["workflow.tasks.item.post"]
         },
         {
           "methods": ["DELETE"],
-          "pathPattern": "/tasks/{id}",
+          "pathPattern": "/workflow/tasks/{id}",
           "permissionsRequired": ["workflow.tasks.item.delete"]
         },
         {
           "methods": ["GET"],
-          "pathPattern": "/tasks/{id}",
+          "pathPattern": "/workflow/tasks/{id}",
           "permissionsRequired": ["workflow.tasks.item.get"]
         },
         {
           "methods": ["PUT"],
-          "pathPattern": "/tasks/{id}",
+          "pathPattern": "/workflow/tasks/{id}",
           "permissionsRequired": ["workflow.tasks.item.put"]
         }
       ]
@@ -128,87 +128,87 @@
       "handlers": [
         {
           "methods": ["GET"],
-          "pathPattern": "/workflows",
+          "pathPattern": "/workflow/workflows",
           "permissionsRequired": ["workflow.workflows.collection.get"]
         },
         {
           "methods": ["POST"],
-          "pathPattern": "/workflows",
+          "pathPattern": "/workflow/workflows",
           "permissionsRequired": ["workflow.workflows.item.post"]
         },
         {
           "methods": ["POST"],
-          "pathPattern": "/workflows/import",
+          "pathPattern": "/workflow/workflows/import",
           "permissionsRequired": ["workflow.workflows_import.item.post"]
         },
         {
           "methods": ["GET"],
-          "pathPattern": "/workflows/search",
+          "pathPattern": "/workflow/workflows/search",
           "permissionsRequired": ["workflow.workflows_search.collection.get"]
         },
         {
           "methods": ["DELETE"],
-          "pathPattern": "/workflows/{id}",
+          "pathPattern": "/workflow/workflows/{id}",
           "permissionsRequired": ["workflow.workflows_local.item.delete"]
         },
         {
           "methods": ["GET"],
-          "pathPattern": "/workflows/{id}",
+          "pathPattern": "/workflow/workflows/{id}",
           "permissionsRequired": ["workflow.workflows.item.get"]
         },
         {
           "methods": ["PATCH"],
-          "pathPattern": "/workflows/{id}",
+          "pathPattern": "/workflow/workflows/{id}",
           "permissionsRequired": ["workflow.workflows.item.patch"]
         },
         {
           "methods": ["PUT"],
-          "pathPattern": "/workflows/{id}",
+          "pathPattern": "/workflow/workflows/{id}",
           "permissionsRequired": ["workflow.workflows.item.put"]
         },
         {
           "methods": ["PUT"],
-          "pathPattern": "/workflows/{id}/activate",
+          "pathPattern": "/workflow/workflows/{id}/activate",
           "permissionsRequired": ["workflow.workflows_activate.item.put"]
         },
         {
           "methods": ["PUT"],
-          "pathPattern": "/workflows/{id}/deactivate",
+          "pathPattern": "/workflow/workflows/{id}/deactivate",
           "permissionsRequired": ["workflow.workflows_deactivate.item.put"]
         },
         {
           "methods": ["DELETE"],
-          "pathPattern": "/workflows/{id}/delete",
+          "pathPattern": "/workflow/workflows/{id}/delete",
           "permissionsRequired": ["workflow.workflows.item.delete"]
         },
         {
           "methods": ["GET"],
-          "pathPattern": "/workflows/{id}/history",
+          "pathPattern": "/workflow/workflows/{id}/history",
           "permissionsRequired": ["workflow.workflows_history.item.get"]
         },
         {
           "methods": ["POST"],
-          "pathPattern": "/workflows/{id}/start",
+          "pathPattern": "/workflow/workflows/{id}/start",
           "permissionsRequired": ["workflow.workflows_start_trigger.item.post"]
         },
         {
           "methods": ["DELETE"],
-          "pathPattern": "/workflows/{id}/startTrigger",
+          "pathPattern": "/workflow/workflows/{id}/startTrigger",
           "permissionsRequired": ["workflow.workflows_start_trigger.item.delete"]
         },
         {
           "methods": ["GET"],
-          "pathPattern": "/workflows/{id}/startTrigger",
+          "pathPattern": "/workflow/workflows/{id}/startTrigger",
           "permissionsRequired": ["workflow.workflows_start_trigger.item.get"]
         },
         {
           "methods": ["PUT"],
-          "pathPattern": "/workflows/{id}/startTrigger",
+          "pathPattern": "/workflow/workflows/{id}/startTrigger",
           "permissionsRequired": ["workflow.workflows_start_trigger.item.put"]
         },
         {
           "methods": ["GET"],
-          "pathPattern": "/workflows/{id}/tasks",
+          "pathPattern": "/workflow/workflows/{id}/tasks",
           "permissionsRequired": ["workflow.workflows_tasks.item.get"]
         }
       ]
@@ -220,7 +220,7 @@
       "handlers" : [
         {
           "methods" : [ "GET" ],
-          "pathPattern" : "/_/jsonSchemas"
+          "pathPattern" : "/workflow/_/jsonSchemas"
         }
       ]
     },
@@ -231,7 +231,7 @@
       "handlers" : [
         {
           "methods" : [ "GET" ],
-          "pathPattern" : "/_/ramls"
+          "pathPattern" : "/workflow/_/ramls"
         }
       ]
     },
@@ -242,7 +242,7 @@
       "handlers" : [
         {
           "methods" : [ "POST", "DELETE" ],
-          "pathPattern" : "/_/tenant"
+          "pathPattern" : "/workflow/_/tenant"
         }
       ]
     }
