@@ -37,7 +37,7 @@ public class EmbeddedRequest implements HasEmbeddedRequestCommon, HasUrl {
   /**
    * The default sendEmptyBody value.
    */
-  static final boolean DEFAULT_SEND_EMPTY_BODY = true;
+  static final boolean DEFAULT_SEND_EMPTY_BODY = false;
 
   // Must be designated as nullable even if this is not supposed to be NULL.
   @Column(nullable = true)
@@ -78,7 +78,7 @@ public class EmbeddedRequest implements HasEmbeddedRequestCommon, HasUrl {
     super();
 
     accept = DEFAULT_ACCEPT;
-    bodyTemplate = "{}";
+    bodyTemplate = null;
     contentType = DEFAULT_CONTENT_TYPE;
     iterable = DEFAULT_ITERABLE;
     method = DEFAULT_METHOD;
