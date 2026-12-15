@@ -44,31 +44,40 @@ info:
 management:
   endpoints:
     access.default: none
+
     web:
       base-path: /admin
+
       exposure:
         include: flyway,health,info
+
   endpoint:
     flyway.access: none
+
     health:
       access: none
       show-details: always
       show-components: always
+
     info.access: none
+
   health:
     defaults:
       enabled: false
+
     readinessstate:
       enabled: false
+
   info:
     env.enabled: false
     java.enabled: false
     os.enabled: false
 
 okapi:
-  url: ${OKAPI_URL:http://localhost:9130}
   camunda:
     base-path: /camunda
+
+  url: ${OKAPI_URL:http://localhost:9130}
 
 server:
   port: 8081
@@ -167,6 +176,10 @@ tenant:
     - org.folio.rest.workflow.model
 
   headerName: X-Okapi-Tenant
+
+  # When set to TRUE tenant creation via the createTenant() service call will not error out.
+  # This is useful for re-entitling while preserving the existing database.
+  ignore-existing-tenants: false
 
   # When recreate-tenants and initialize-tenants are true, then if the database already exists, then it will be dropped and re-initialized.
   initialize-tenants: true
