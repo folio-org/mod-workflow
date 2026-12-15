@@ -16,6 +16,60 @@ logging:
       # Uncomment to enable MockMvc unit test logging.
       #springframework.test.web.servlet.result: DEBUG
 
+# Enable hidden logger for printing the mappings on start up.
+#logging.level._org.springframework.web.servlet.HandlerMapping.Mappings: DEBUG
+
+application:
+  kafka:
+    producer:
+      events:
+        topic: ${ENV:folio}.camunda.events
+
+# Used to manage uploads.
+event:
+  uploads:
+    path: events
+
+folio:
+  tenant.validation: false
+
+info:
+  build:
+    artifact: "@project.artifactId@"
+    name: "@project.name@"
+    description: "@project.description@"
+    version: "@project.version@"
+
+# https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html
+management:
+  endpoints:
+    access.default: none
+    web:
+      base-path: /admin
+      exposure:
+        include: flyway,health,info
+  endpoint:
+    flyway.access: none
+    health:
+      access: none
+      show-details: always
+      show-components: always
+    info.access: none
+  health:
+    defaults:
+      enabled: false
+    readinessstate:
+      enabled: false
+  info:
+    env.enabled: false
+    java.enabled: false
+    os.enabled: false
+
+okapi:
+  url: ${OKAPI_URL:http://localhost:9130}
+  camunda:
+    base-path: /camunda
+
 server:
   port: 8081
   servlet:
@@ -105,20 +159,6 @@ springdoc:
     path: /swagger-ui
   writer-with-default-pretty-printer: true
 
-application:
-  kafka:
-    producer:
-      events:
-        topic: ${ENV:folio}.camunda.events
-
-# Used to manage uploads.
-event:
-  uploads:
-    path: events
-
-folio:
-  tenant.validation: false
-
 tenant:
   default-tenant: diku
 
@@ -142,40 +182,3 @@ tenant:
     - /api-docs/
     - /api-docs.yaml
     - /favicon.ico
-
-okapi:
-  url: ${OKAPI_URL:http://localhost:9130}
-  camunda:
-    base-path: /camunda
-
-# https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html
-management:
-  endpoints:
-    access.default: none
-    web:
-      base-path: /admin
-      exposure:
-        include: flyway,health,info
-  endpoint:
-    flyway.access: none
-    health:
-      access: none
-      show-details: always
-      show-components: always
-    info.access: none
-  health:
-    defaults:
-      enabled: false
-    readinessstate:
-      enabled: false
-  info:
-    env.enabled: false
-    java.enabled: false
-    os.enabled: false
-
-info:
-  build:
-    artifact: "@project.artifactId@"
-    name: "@project.name@"
-    description: "@project.description@"
-    version: "@project.version@"
