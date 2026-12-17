@@ -21,8 +21,7 @@ import org.folio.rest.workflow.dto.TriggerDto;
 import org.folio.rest.workflow.enums.HttpMethod;
 import org.folio.rest.workflow.kafka.EventProducer;
 import org.folio.rest.workflow.model.repo.TriggerRepo;
-import org.folio.spring.tenant.properties.TenantProperties;
-import org.folio.spring.tenant.resolver.TenantHeaderResolver;
+import org.folio.spring.tenant.config.TenantConfig;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -59,15 +58,15 @@ class EventControllerTest {
   private TriggerDto trigger;
 
   @MockitoBean
-  private TenantProperties tenantProperties;
+  private TenantConfig tenantConfig;
 
   private List<TriggerDto> triggers;
 
   @BeforeEach
   void beforeEach() {
-    mockMvc = MockMvcBuilders.standaloneSetup(eventController)
-        .setCustomArgumentResolvers(new TenantHeaderResolver("X-Okapi-Tenant"))
-        .build();
+    mockMvc = MockMvcBuilders
+      .standaloneSetup(eventController)
+      .build();
 
     triggers = new ArrayList<>();
     triggers.add(trigger);

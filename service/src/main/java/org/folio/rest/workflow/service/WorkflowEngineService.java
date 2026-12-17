@@ -14,6 +14,7 @@ import org.folio.rest.workflow.exception.WorkflowEngineServiceException;
 import org.folio.rest.workflow.exception.WorkflowNotFoundException;
 import org.folio.rest.workflow.model.Workflow;
 import org.folio.rest.workflow.model.repo.WorkflowRepo;
+import org.folio.spring.tenant.storage.ThreadLocalStorage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.http.HttpEntity;
@@ -42,7 +43,7 @@ public class WorkflowEngineService {
   private static final String PROCESS_DEFINITION_GET_URL_TEMPLATE = "%s%s/process-definition?deploymentId={arg1}&versionTag={arg2}&maxResults=1";
 
   private static final String HISTORY_PROCESS_INSTANCE_URL_TEMPLATE = "%s%s/history/process-instance?processDefinitionId={arg1}&sortBy=startTime&sortOrder=asc";
-  private static final String HISTORY_INCIDENT_URL_TEMPLATE = "%s%s/history/incident?processInstanceId={arg1}&sortBy=createTime&sortOrder=asc";
+  private static final String HISTORY_INCIDENT_URL_TEMPLATE = "%s%s/history/incident?processInstanceId={arg1}&sortBy=incidentTimestamp&sortOrder=asc";
 
   @Value("${tenant.headerName:X-Okapi-Tenant}")
   private String tenantHeaderName;
@@ -53,19 +54,16 @@ public class WorkflowEngineService {
   @Value("${okapi.url}")
   private String okapiUrl;
 
-  @Value("${okapi.camunda.base-path:/}")
+  @Value("${okapi.camunda.base-path:/camunda}")
   private String basePath;
 
-  @Value("${okapi.camunda.rest-path:/camunda}")
-  private String restPath;
+  private final DeleteService deleteService;
 
-  private DeleteService deleteService;
+  private final WorkflowRepo workflowRepo;
 
-  private WorkflowRepo workflowRepo;
+  private final JsonMapper mapper;
 
-  private JsonMapper mapper;
-
-  private RestTemplate restTemplate;
+  private final RestTemplate restTemplate;
 
   public WorkflowEngineService(DeleteService deleteService, WorkflowRepo workflowRepo, JsonMapper mapper, RestTemplateBuilder restTemplateBuilder) {
     this.deleteService = deleteService;
@@ -123,7 +121,7 @@ public class WorkflowEngineService {
    */
   public void exists(String workflowId) throws WorkflowNotFoundException {
     if (!workflowRepo.existsById(workflowId)) {
-      throw new WorkflowNotFoundException(workflowId);
+      throw new WorkflowNotFoundException(workflowId, ThreadLocalStorage.getTenant());
     }
   }
 
@@ -133,7 +131,7 @@ public class WorkflowEngineService {
     WorkflowOperationalDto workflow = workflowRepo.getViewById(workflowId, WorkflowOperationalDto.class);
 
     if (workflow == null) {
-      throw new WorkflowNotFoundException(workflowId);
+      throw new WorkflowNotFoundException(workflowId, tenant);
     }
 
     String id = workflow.getDeploymentId();
@@ -149,19 +147,19 @@ public class WorkflowEngineService {
 
     HttpEntity<JsonNode> contextHttpEntity = new HttpEntity<>(context, headers(tenant, token));
 
-    String url = String.format(PROCESS_DEFINITION_START_URL_TEMPLATE, okapiUrl, restPath);
+    String url = String.format(PROCESS_DEFINITION_START_URL_TEMPLATE, okapiUrl, basePath);
     Map<String, Object> params = Map.of("arg1", definitionId);
 
     try {
       final ResponseEntity<JsonNode> response = exchange(url, HttpMethod.POST, contextHttpEntity, JsonNode.class, params);
 
       if (response.getStatusCode() == HttpStatus.NOT_FOUND) {
-        throw new WorkflowNotFoundException(workflowId);
+        throw new WorkflowNotFoundException(workflowId, tenant);
       }
 
       return response.getBody();
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to start workflow: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to start workflow for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
   }
 
@@ -171,7 +169,7 @@ public class WorkflowEngineService {
     WorkflowOperationalDto workflow = workflowRepo.getViewById(workflowId, WorkflowOperationalDto.class);
 
     if (workflow == null) {
-      throw new WorkflowNotFoundException(workflowId);
+      throw new WorkflowNotFoundException(workflowId, tenant);
     }
 
     String id = workflow.getDeploymentId();
@@ -228,10 +226,11 @@ public class WorkflowEngineService {
           deactivate(id, tenant, token);
         } catch (WorkflowEngineServiceException e) {
           final String message = String.format(
-            "Failed to delete Workflow ID '%s' for Deployment ID '%s' and Version Tag '%s' due to deactivation failure: %s!",
+            "Failed to delete Workflow ID '%s' for Deployment ID '%s', Version Tag '%s', and tenant '%s' due to deactivation failure: %s!",
             id,
             deploymentId,
             version,
+            tenant,
             e.getMessage()
           );
 
@@ -298,13 +297,13 @@ public class WorkflowEngineService {
     }
 
     final HttpEntity<Void> httpEntity = new HttpEntity<>(headers(tenant, token));
-    final String url = String.format(PROCESS_DEFINITION_GET_URL_TEMPLATE, okapiUrl, restPath);
+    final String url = String.format(PROCESS_DEFINITION_GET_URL_TEMPLATE, okapiUrl, basePath);
     final Map<String, Object> params = Map.of("arg1", deploymentId, "arg2", version);
 
     try {
       return exchange(url, HttpMethod.GET, httpEntity, ArrayNode.class, params);
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to deployment definition: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to deployment definition for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
   }
 
@@ -313,7 +312,7 @@ public class WorkflowEngineService {
 
     HttpEntity<Void> httpEntity = new HttpEntity<>(headers(tenant, token));
 
-    String url = String.format(HISTORY_PROCESS_INSTANCE_URL_TEMPLATE, okapiUrl, restPath);
+    String url = String.format(HISTORY_PROCESS_INSTANCE_URL_TEMPLATE, okapiUrl, basePath);
     Map<String, Object> params = Map.of("arg1", processDefinitionId);
 
     try {
@@ -329,7 +328,7 @@ public class WorkflowEngineService {
 
       throw new WorkflowEngineServiceException("Unable to get workflow process instance history from workflow engine!");
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to fetch process instance history: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to fetch process instance history for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
   }
 
@@ -337,7 +336,7 @@ public class WorkflowEngineService {
 
     HttpEntity<Void> httpEntity = new HttpEntity<>(headers(tenant, token));
 
-    String url = String.format(HISTORY_INCIDENT_URL_TEMPLATE, okapiUrl, restPath);
+    String url = String.format(HISTORY_INCIDENT_URL_TEMPLATE, okapiUrl, basePath);
     Map<String, Object> params = Map.of("arg1", processInstanceId);
 
     try {
@@ -355,7 +354,7 @@ public class WorkflowEngineService {
 
       return incidents;
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to fetch incident history: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to fetch incident history for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
   }
 
@@ -398,10 +397,10 @@ public class WorkflowEngineService {
         }
       }
     } catch (RestClientException e) {
-      throw new WorkflowEngineServiceException(String.format("Failed to send workflow request: %s!", e.getMessage()), e);
+      throw new WorkflowEngineServiceException(String.format("Failed to send workflow request for tenant '%s': %s!", tenant, e.getMessage()), e);
     }
 
-    throw new WorkflowEngineServiceException("Unable to get updated workflow from workflow engine!");
+    throw new WorkflowEngineServiceException(String.format("Unable to get updated workflow from workflow engine for tenant '%s'!", tenant));
   }
 
   private HttpHeaders headers(String tenant, String token) {

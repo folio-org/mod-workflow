@@ -30,7 +30,7 @@ class WorkflowEventHandlerTest {
     workflow = new Workflow();
     workflow.setId(UUID);
 
-    workflowEventHandler = new WorkflowEventHandler();
+    workflowEventHandler = new WorkflowEventHandler(workflowRepo);
 
     ReflectionTestUtils.setField(workflowEventHandler, "workflowRepo", workflowRepo);
   }

@@ -11,6 +11,69 @@ logging:
       hibernate: INFO
       springframework: INFO
 
+# Enable hidden logger for printing the mappings on start up.
+#logging.level._org.springframework.web.servlet.HandlerMapping.Mappings: DEBUG
+
+application:
+  kafka:
+    producer:
+      events:
+        topic: ${ENV:folio}.camunda.events
+
+# Used to manage uploads.
+event:
+  uploads:
+    path: events
+
+folio:
+  tenant.validation: false
+
+info:
+  build:
+    artifact: "@project.artifactId@"
+    name: "@project.name@"
+    description: "@project.description@"
+    version: "@project.version@"
+
+# https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html
+management:
+  endpoints:
+    access.default: none
+
+    web:
+      base-path: /admin
+
+      exposure:
+        include: flyway,health,info
+
+  endpoint:
+    flyway.access: read-only
+
+    health:
+      access: read-only
+      show-details: always
+      show-components: always
+
+    info.access: read-only
+
+  health:
+    defaults:
+      enabled: true
+
+    readinessstate:
+      enabled: true
+
+  info:
+    env.enabled: true
+    java.enabled: true
+    os.enabled: true
+
+okapi:
+  camunda:
+    base-path: /camunda/
+
+  url: ${OKAPI_URL:http://localhost:9130}
+
 server:
   port: 8081
   servlet:
@@ -21,6 +84,7 @@ spring:
   liquibase.changeLog: classpath:/changelog/changelog-master.xml
 
   data.rest:
+    base-path: /workflow
     returnBodyOnCreate: true
     returnBodyOnUpdate: true
 
@@ -42,26 +106,28 @@ spring:
 
   sql:
     init:
+      #continue-on-error: false
       #platform: h2
       platform: postgres
 
-      #continue-on-error: false
-
   datasource:
+    #driverClassName: org.h2.Driver
+    driverClassName: org.postgresql.Driver
+
     hikari:
-      leakDetectionThreshold: 180000
+      leakDetectionThreshold: 600000
       connectionTimeout: 30000
       idleTimeout: 600000
       maxLifetime: 1800000
       maximumPoolSize: ${DB_MAXPOOLSIZE:16}
-    #driverClassName: org.h2.Driver
+
+    password: ${DB_PASSWORD:folio_admin}
+
     #url: jdbc:h2:./target/mod-workflow;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL;DATABASE_TO_LOWER=true;DEFAULT_NULL_ORDERING=HIGH
-    #url: jdbc:h2:mem:AZ;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL;DATABASE_TO_LOWER=true;DEFAULT_NULL_ORDERING=HIGH
-    driverClassName: org.postgresql.Driver
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_DATABASE:mod_workflow}?currentSchema=${DB_SCHEMA:diku_mod_workflow},public
+    #url: jdbc:h2:mem:mod-workflow;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL;DATABASE_TO_LOWER=true;DEFAULT_NULL_ORDERING=HIGH
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_DATABASE:mod_workflow}
 
     username: ${DB_USERNAME:folio_admin}
-    password: ${DB_PASSWORD:folio_admin}
 
   flyway:
     enabled: false
@@ -80,11 +146,10 @@ spring:
 
     properties.hibernate:
       jdbc.lob.non_contextual_creation: true
-      default_schema: ${DB_SCHEMA:diku_mod_workflow}
+      default_schema: ${DB_SCHEMA:mod_workflow}
 
     generate-ddl: false
-    hibernate.ddl-auto: update
-    #hibernate.hbm2ddl.auto: none
+    hibernate.ddl-auto: none
     open-in-view: true
     show-sql: false
 
@@ -105,69 +170,45 @@ springdoc:
     path: /swagger-ui
   writer-with-default-pretty-printer: true
 
-application:
-  kafka:
-    producer:
-      events:
-        topic: ${ENV:folio}.camunda.events
-
-# Used to manage uploads.
-event:
-  uploads:
-    path: events
-
-folio:
-  sql.schema: ${DB_SCHEMA:diku_mod_workflow}
-  tenant.validation: false
-
 tenant:
-  headerName: X-Okapi-Tenant
-  force-tenant: false
   default-tenant: diku
-
-  # When this and initialize-default-tenant are true, then if the database already exists, then it will be dropped and re-initialized.
-  recreate-default-tenant: false
-  initialize-default-tenant: true
 
   domain-packages:
     - org.folio.rest.workflow.components
     - org.folio.rest.workflow.model
+
+  headerName: X-Okapi-Tenant
+
+  # When set to TRUE tenant creation via the createTenant() service call will not error out.
+  # This is useful for re-entitling while preserving the existing database.
+  ignore-existing-tenants: false
+
+  # When recreate-tenants and initialize-tenants are true, then if the database already exists, then it will be dropped and re-initialized.
+  initialize-tenants: true
+  recreate-tenants: false
+
   schema-scripts:
 
-okapi:
-  url: ${OKAPI_URL:http://localhost:9130}
-  camunda:
-    base-path: /
-    rest-path: /camunda
+  # Paths that end in slash ('/') designate wildcard for that directory path, such as '/api-docs' and '/api-docs/*'.
+  # All other paths are exact match, including case-sensitivity.
+  tenantless-paths:
+    - /_/
+    - /actuator/
+    - /api-docs/
+    - /api-docs.yaml
+    - /favicon.ico
 
-# https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html
-management:
-  endpoints:
-    access.default: none
-    web:
-      base-path: /admin
-      exposure:
-        include: flyway,health,info
-  endpoint:
-    flyway.access: read-only
-    health:
-      access: read-only
-      show-details: always
-      show-components: always
-    info.access: read-only
-  health:
-    defaults:
-      enabled: true
-    readinessstate:
-      enabled: true
-  info:
-    env.enabled: true
-    java.enabled: true
-    os.enabled: true
+---
+# only when "openapi" is active.
 
-info:
-  build:
-    artifact: "@project.artifactId@"
-    name: "@project.name@"
-    description: "@project.description@"
-    version: "@project.version@"
+server:
+  port: 8081
+
+spring:
+  config:
+    activate:
+      on-profile: 'openapi'
+
+tenant:
+  initialize-tenants: true
+  recreate-tenants: true
