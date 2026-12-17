@@ -52,6 +52,7 @@ import org.folio.rest.workflow.model.repo.NodeRepo;
 import org.folio.rest.workflow.model.repo.TriggerRepo;
 import org.folio.rest.workflow.model.repo.WorkflowRepo;
 import org.folio.rest.workflow.utility.CompressFileMagic;
+import org.folio.spring.tenant.storage.ThreadLocalStorage;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
@@ -113,11 +114,11 @@ public class WorkflowImportService {
       }
 
       if (!extracted.getRequired().containsKey(SETUP_JSON)) {
-        throw new WorkflowImportRequiredFileMissing(SETUP_JSON);
+        throw new WorkflowImportRequiredFileMissing(SETUP_JSON, ThreadLocalStorage.getTenant());
       }
 
       if (!extracted.getRequired().containsKey(WORKFLOW_JSON)) {
-        throw new WorkflowImportRequiredFileMissing(WORKFLOW_JSON);
+        throw new WorkflowImportRequiredFileMissing(WORKFLOW_JSON, ThreadLocalStorage.getTenant());
       }
 
       collapseNodeScripts(extracted);
@@ -166,7 +167,7 @@ public class WorkflowImportService {
 
       String scriptPath = String.format("%s/%s/%s", NODES, extension, fileName);
       if (!extracted.getScripts().containsKey(scriptPath)) {
-        throw new WorkflowImportRequiredFileMissing(scriptPath);
+        throw new WorkflowImportRequiredFileMissing(scriptPath, ThreadLocalStorage.getTenant());
       }
 
       String stringified = mapper.writeValueAsString(extracted.getScripts().get(scriptPath));
@@ -191,11 +192,11 @@ public class WorkflowImportService {
     }
 
     if (!entry.getValue().has(SCRIPT_FORMAT) || entry.getValue().get(SCRIPT_FORMAT).getNodeType() != JsonNodeType.STRING) {
-      throw new WorkflowImportInvalidOrMissingProperty(entry.getKey(), SCRIPT_FORMAT);
+      throw new WorkflowImportInvalidOrMissingProperty(entry.getKey(), SCRIPT_FORMAT, ThreadLocalStorage.getTenant());
     }
 
     if (!entry.getValue().has(CODE) || entry.getValue().get(CODE).getNodeType() != JsonNodeType.STRING) {
-      throw new WorkflowImportInvalidOrMissingProperty(entry.getKey(), CODE);
+      throw new WorkflowImportInvalidOrMissingProperty(entry.getKey(), CODE, ThreadLocalStorage.getTenant());
     }
 
     return false;
@@ -261,7 +262,7 @@ public class WorkflowImportService {
     if (pathParts.length == 1 || pathParts.length == 2) {
       if (pathParts[pathParts.length - 1].endsWith(JSON_EXT)) {
         if (isDirectory) {
-          throw new WorkflowImportJsonFileIsDirectory(name);
+          throw new WorkflowImportJsonFileIsDirectory(name, ThreadLocalStorage.getTenant());
         }
 
         if (pathParts.length == 1) {
@@ -319,11 +320,11 @@ public class WorkflowImportService {
 
     JsonNode json = mapper.readTree(inputStream);
     if (!json.has(ID) || json.get(ID).getNodeType() != JsonNodeType.STRING) {
-      throw new WorkflowImportInvalidOrMissingProperty(name, ID);
+      throw new WorkflowImportInvalidOrMissingProperty(name, ID, ThreadLocalStorage.getTenant());
     }
 
     if (!json.has(DESERIALIZE_AS) || json.get(DESERIALIZE_AS).getNodeType() != JsonNodeType.STRING) {
-      throw new WorkflowImportInvalidOrMissingProperty(name, DESERIALIZE_AS);
+      throw new WorkflowImportInvalidOrMissingProperty(name, DESERIALIZE_AS, ThreadLocalStorage.getTenant());
     }
 
     if (pathParts[0].equalsIgnoreCase(NODES)) {
@@ -378,7 +379,7 @@ public class WorkflowImportService {
 
     if (node.has(NODES)) {
       if (!node.get(NODES).isArray()) {
-        throw new WorkflowImportInvalidOrMissingProperty(nodeId, NODES);
+        throw new WorkflowImportInvalidOrMissingProperty(nodeId, NODES, ThreadLocalStorage.getTenant());
       }
 
       ArrayNode expandedNodes = mapper.createArrayNode();
@@ -387,7 +388,7 @@ public class WorkflowImportService {
       for (String value : values) {
         String[] parts = value.split("/");
         if (parts.length == 0) {
-          throw new WorkflowImportInvalidOrMissingProperty(nodeId, NODES);
+          throw new WorkflowImportInvalidOrMissingProperty(nodeId, NODES, ThreadLocalStorage.getTenant());
         }
 
         String uuid = parts[parts.length - 1];
@@ -475,13 +476,13 @@ public class WorkflowImportService {
    */
   private void verifyExistence(JsonNode json) throws WorkflowImportException {
     if (!json.has(ID) || json.get(ID) == null) {
-      throw new WorkflowImportInvalidOrMissingProperty(null, ID);
+      throw new WorkflowImportInvalidOrMissingProperty(null, ID, ThreadLocalStorage.getTenant());
     }
 
     String id = json.get(ID).asString();
 
     if (workflowRepo.existsById(id)) {
-      throw new WorkflowImportAlreadyImported(id);
+      throw new WorkflowImportAlreadyImported(id, ThreadLocalStorage.getTenant());
     }
   }
 
